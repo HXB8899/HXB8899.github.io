@@ -1167,6 +1167,67 @@ img,svg,video{max-width:100%;height:auto}
 #refreshBtn .btn-icon{display:inline-block}
 #refreshBtn.spinning .btn-icon{animation:spin 1s linear infinite}
 
+
+/* ═══════════════════════════════════════════════════════════
+   v6.2 · 今日任务与时间规划（主页面直显 + 每日自动切换）
+   ═══════════════════════════════════════════════════════════ */
+.today-wrap{max-width:1440px;margin:0 auto;padding:0 48px}
+.today-panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px 24px;box-shadow:var(--shadow-card)}
+.tp-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:14px}
+.tp-kicker{font-family:var(--font-num);font-size:16px;font-weight:600;letter-spacing:.12em;color:var(--muted);margin-bottom:4px}
+.tp-title{font-family:var(--font-serif);font-size:25px;font-weight:700;color:var(--ink);line-height:1.35;letter-spacing:.02em}
+.tp-meta{display:flex;align-items:center;gap:12px;flex-wrap:wrap;font-size:16px;color:var(--sub);line-height:1.7}
+.tp-phase{font-size:16px;padding:3px 10px;border-radius:999px;background:var(--soft);border:1px solid var(--line-2);color:var(--sub)}
+.tp-prog{display:flex;align-items:center;gap:10px;font-size:16px;color:var(--sub)}
+.tp-bar{width:120px;height:8px;background:var(--soft);border-radius:999px;overflow:hidden;border:1px solid var(--line-2)}
+.tp-bar-fill{height:100%;background:var(--seal);border-radius:999px;transition:width .25s ease}
+.tp-cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 22px}
+.tp-col{display:flex;flex-direction:column;gap:6px;min-width:0}
+.tp-item{display:grid;grid-template-columns:max-content minmax(0,1fr) auto;gap:10px;align-items:center;padding:7px 10px;border:1px solid transparent;border-radius:10px;background:transparent;min-width:0}
+.tp-time{font-family:var(--font-num);font-size:16px;font-weight:700;color:var(--ink);white-space:nowrap;letter-spacing:.02em}
+.tp-label{font-size:16px;line-height:1.55;color:var(--ink);overflow-wrap:anywhere}
+.tp-item.is-rest .tp-time,.tp-item.is-rest .tp-label{color:var(--muted);font-weight:500}
+.tp-item.is-class{background:var(--blue-soft);border-color:var(--line-2)}
+.tp-item.is-exam{background:var(--ochre-soft);border-color:var(--seal)}
+.tp-item.is-optional{opacity:.86}
+.tp-item.done{background:var(--jade-soft);border-color:var(--line-2)}
+.tp-item.now{border-color:var(--seal);background:var(--ochre-soft);box-shadow:0 0 0 1px var(--seal) inset}
+.tp-item.now.is-rest{background:var(--soft);border-color:var(--line-2);box-shadow:none}
+.tp-item.past:not(.done):not(.is-rest){opacity:.72}
+.tp-check{font-family:inherit;font-size:16px;padding:5px 12px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;white-space:nowrap;min-height:32px}
+.tp-check:hover{border-color:var(--seal);color:var(--seal)}
+.tp-check.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.tp-tag{font-size:16px;padding:3px 9px;border-radius:999px;background:var(--soft);color:var(--sub);border:1px solid var(--line-2);white-space:nowrap;line-height:1.5}
+.tp-tag.rest{color:var(--muted);background:transparent}
+.tp-tag.exam{color:var(--seal);border-color:var(--seal);background:var(--ochre-soft)}
+.tp-tag.class{color:var(--sub);background:var(--blue-soft)}
+.tp-tag.now{color:var(--seal);border-color:var(--seal)}
+.tp-note{font-size:16px;color:var(--muted);line-height:1.75;margin-top:12px}
+@media(min-width:901px) and (max-width:1200px){.today-wrap{padding-left:32px;padding-right:32px}}
+@media(max-width:900px){
+ .today-wrap{padding-left:20px;padding-right:20px}
+ .today-panel{padding:18px 16px}
+ .tp-head{align-items:flex-start}
+ .tp-title{font-size:22px}
+ .tp-cols{grid-template-columns:1fr;gap:6px}
+}
+@media(max-width:700px){
+ .today-wrap{padding-left:16px;padding-right:16px}
+ .today-panel{padding:15px 12px;border-radius:14px}
+ .tp-head{flex-direction:column;gap:8px}
+ .tp-title{font-size:21px}
+ .tp-meta{gap:8px}
+ .tp-item{grid-template-columns:max-content minmax(0,1fr) auto;gap:8px;padding:7px 6px}
+ .tp-time{font-size:16px}
+ .tp-label{font-size:16px}
+ .tp-bar{width:90px}
+}
+@media(max-width:480px){
+ .tp-item{grid-template-columns:max-content minmax(0,1fr) auto;gap:6px;padding:6px 4px}
+ .tp-check{padding:5px 9px}
+ .tp-tag{padding:3px 7px}
+}
+
 </style>
 </head>
 <body>
@@ -1233,6 +1294,9 @@ img,svg,video{max-width:100%;height:auto}
 <!-- ═══ KEY NODES ═══ -->
 <div class="ci-bar"><div class="chips" id="keyNodes"></div></div>
 
+<!-- ═══ TODAY TIMELINE ═══ -->
+<div class="today-wrap"><div class="today-panel" id="todayPanel"></div></div>
+
 <!-- ═══ MODULE LAUNCHER ═══ -->
 <div class="modules-wrap">
  <div class="modules-head">
@@ -1261,7 +1325,7 @@ img,svg,video{max-width:100%;height:auto}
  </div>
 </div>
 
-<div class="ft" id="footerText">数据来源：西建大研究生院 yzb.xauat.edu.cn · 人工智能与机器人学院 xkxy.xauat.edu.cn · 研招网 yz.chsi.com.cn<br>官方数据核验至 2026-12-17（2025/2026/2027 专业目录、2027 简章、2027 推免名单、2026 复试名单、初试参考书目表、2027 科目调整公告）｜规划：2026-12-20 重构版（目标 330）· 打卡/复盘/专注数据存储在浏览器本地<br><span style="color:#a9a39a">看板 v6.1 · 2026-12-21｜新增2027年6月双考（英语四级上午+日语六级下午）规划、报名/摸底/模拟调整节点与3–6月每日时段｜刷新监控升级：本机刷新服务真实抓取成绩/分数线/复试录取/招生页面并做内容哈希变化检测（未启动服务时自动降级浏览器连通性+全页重绘）｜多端自适应（PC/平板/手机独立排版，不缩放页面）｜模块化弹窗界面（备考规划/考试周与作息/数据概览/个人档案/选导师/政策链接/打卡工具）｜规划重构：删除竞赛阶段 · 七阶段规划 · 12/21–31 考试周 · 寒假 08:00–23:30 作息 · 艾宾浩斯复习 · 政治 7 月底–8 月启动 · 目标 330 分｜选导师：40 位导师 × 统考/推免名额 × 招生要求 × 在读学生与统考一志愿/推免匹配 × 学生项目成果（AI 辅助评估仅作参考）｜数据复核：2025 计划 120 · 2026 复试 37 人/均分 319；未核实项已标"待复核"</span></div>
+<div class="ft" id="footerText">数据来源：西建大研究生院 yzb.xauat.edu.cn · 人工智能与机器人学院 xkxy.xauat.edu.cn · 研招网 yz.chsi.com.cn<br>官方数据核验至 2026-12-17（2025/2026/2027 专业目录、2027 简章、2027 推免名单、2026 复试名单、初试参考书目表、2027 科目调整公告）｜规划：2026-12-20 重构版（目标 330）· 打卡/复盘/专注数据存储在浏览器本地<br><span style="color:#a9a39a">看板 v6.2 · 2026-12-21｜主页新增「今日任务与时间规划」时间表（00:00自动切换次日、打卡同步、当前时段高亮）｜新增2027年6月双考（英语四级上午+日语六级下午）规划、报名/摸底/模拟调整节点与3–6月每日时段｜刷新监控升级：本机刷新服务真实抓取成绩/分数线/复试录取/招生页面并做内容哈希变化检测（未启动服务时自动降级浏览器连通性+全页重绘）｜多端自适应（PC/平板/手机独立排版，不缩放页面）｜模块化弹窗界面（备考规划/考试周与作息/数据概览/个人档案/选导师/政策链接/打卡工具）｜规划重构：删除竞赛阶段 · 七阶段规划 · 12/21–31 考试周 · 寒假 08:00–23:30 作息 · 艾宾浩斯复习 · 政治 7 月底–8 月启动 · 目标 330 分｜选导师：40 位导师 × 统考/推免名额 × 招生要求 × 在读学生与统考一志愿/推免匹配 × 学生项目成果（AI 辅助评估仅作参考）｜数据复核：2025 计划 120 · 2026 复试 37 人/均分 319；未核实项已标"待复核"</span></div>
 
 <button class="rb" id="refreshBtn" onclick="refreshAll()" title="刷新全部数据：优先调用本机刷新服务（成绩/分数线/录取/招生内容级），未启动则浏览器连通性检测 + 全页重绘" aria-label="刷新全部数据"><span class="btn-icon">⟳</span> 刷新</button>
 <div class="si"><span class="sd so" id="dot"></span><span id="status">就绪</span></div>
@@ -1665,6 +1729,69 @@ function getCheckinStreak(){
 function getMonthCheckins(year,month){var ci=loadCheckins(),result={},days=new Date(year,month+1,0).getDate();for(var d=1;d<=days;d++){var k=year+'-'+String(month+1).padStart(2,'0')+'-'+String(d).padStart(2,'0');var day=ci[k];result[k]=(day&&Object.keys(day).length>0)?Object.keys(day).length:0}return result}
 
 // ═══════════════════════════════════
+// RENDER: Today Panel（今日任务与时间规划）
+// ═══════════════════════════════════
+function tpEscape(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
+function tpAttr(s){return String(s==null?'':s).replace(/\\/g,'\\\\').replace(/'/g,"\\'").replace(/</g,'&lt;').replace(/"/g,'&quot;')}
+function isCheckSlot(s){return s.checkin!==false&&s.type!=='rest'&&s.type!=='class'&&s.type!=='exam'&&s.type!=='optional'}
+function renderTodayPanel(){
+ var el=document.getElementById('todayPanel');if(!el)return;
+ var now=new Date(),slots=getTodaySlots(),phase=getCurrentPhase(),ci=getTodayCheckins();
+ var active=activeSlotsOf(slots),total=active.length,done=active.filter(function(s){return ci[s.id]}).length;
+ var pct=total?Math.round(done/total*100):0;
+ var dow=['周日','周一','周二','周三','周四','周五','周六'][now.getDay()];
+ var dateTxt=(now.getMonth()+1)+'月'+now.getDate()+'日 '+dow;
+ var h='<div class="tp-head">';
+ h+='<div><div class="tp-kicker">TODAY · 每日任务与时间规划</div><h2 class="tp-title">今日安排 · '+dateTxt+'</h2></div>';
+ h+='<div class="tp-meta">'+(phase?'<span class="tp-phase">'+tpEscape(phase.name)+'</span>':'')+
+    '<div class="tp-prog"><span>今日打卡 <b>'+done+'/'+total+'</b></span><div class="tp-bar"><div class="tp-bar-fill" style="width:'+pct+'%"></div></div><b>'+pct+'%</b></div></div>';
+ h+='</div>';
+ if(!slots.length){
+  h+='<div class="tp-note">今天没有安排任务（休整日）。明天 00:00 会自动切换为次日计划。</div>';
+  el.innerHTML=h;return;
+ }
+ function itemHtml(s){
+  var m=String(s.time||'').match(/^(\d{1,2}):(\d{2})\s*-\s*(\d{1,2}):(\d{2})$/);
+  var isNow=false,isPast=false;
+  if(m){
+   var st=new Date(now);st.setHours(+m[1],+m[2],0,0);
+   var en=new Date(now);en.setHours(+m[3],+m[4],0,0);
+   if(en<=st)en.setDate(en.getDate()+1);
+   isNow=(now>=st&&now<en);
+   isPast=now>=en;
+  }
+  var isCheck=isCheckSlot(s),checked=!!ci[s.id];
+  var cls='tp-item';
+  if(s.type==='rest')cls+=' is-rest';
+  else if(s.type==='class')cls+=' is-class';
+  else if(s.type==='exam')cls+=' is-exam';
+  else if(s.type==='optional')cls+=' is-optional';
+  if(isCheck&&checked)cls+=' done';
+  if(isNow)cls+=' now';
+  else if(isPast)cls+=' past';
+  var right='';
+  if(isCheck){
+   right='<button type="button" class="tp-check'+(checked?' on':'')+'" onclick="handleCheckIn(\''+tpAttr(s.id)+'\',\''+tpAttr(s.label)+'\')">'+(checked?'已打卡':'打卡')+'</button>';
+  }else if(s.type==='rest'){
+   right='<span class="tp-tag rest">'+(isNow?'休息中':'休息')+'</span>';
+  }else if(s.type==='class'){
+   right='<span class="tp-tag class'+(isNow?' now':'')+'">'+(isNow?'上课中':'上课')+'</span>';
+  }else if(s.type==='exam'){
+   right='<span class="tp-tag exam'+(isNow?' now':'')+'">'+(isNow?'考试中':'考试')+'</span>';
+  }else if(s.type==='optional'){
+   right='<span class="tp-tag">可选</span>';
+  }else{
+   right='<span class="tp-tag'+(isNow?' now':'')+'">'+(isNow?'进行中':(isPast?'已结束':'待开始'))+'</span>';
+  }
+  return '<div class="'+cls+'"><div class="tp-time">'+tpEscape(s.time)+'</div><div class="tp-label">'+tpEscape(s.label)+'</div>'+right+'</div>';
+ }
+ var items=slots.map(itemHtml),half=Math.ceil(items.length/2);
+ h+='<div class="tp-cols"><div class="tp-col">'+items.slice(0,half).join('')+'</div><div class="tp-col">'+items.slice(half).join('')+'</div></div>';
+ h+='<div class="tp-note">每天 00:00 自动切换次日计划与任务；打卡按钮与顶部打卡条同步；点击下方「考试周与作息」「备考规划」等模块可查看完整规则。</div>';
+ el.innerHTML=h;
+}
+
+// ═══════════════════════════════════
 // RENDER: Live Banner
 // ═══════════════════════════════════
 function renderLiveBanner(){
@@ -1717,7 +1844,7 @@ function renderCheckInBar(){
  h+='<div class="ci-streak">专注 '+focusToday()+' 分钟</div>';
  if(streak>0)h+='<div class="ci-streak"> 连续'+streak+'天</div>';
  document.getElementById('ciBar').innerHTML=h;
- renderWeekBars();renderTopMeta();
+ renderWeekBars();renderTopMeta();if(typeof renderTodayPanel==='function')renderTodayPanel();
 }
 
 function handleCheckIn(slotId,label){
@@ -2354,13 +2481,21 @@ function updateCountdown(){
 // ═══════════════════════════════════
 // CLOCK + PERIODIC
 // ═══════════════════════════════════
-var _lastSlotKey='';
+var _lastSlotKey='',_lastDayKey='';
 function updateAllClocks(){
  var now=new Date(),ts=P(now.getHours())+':'+P(now.getMinutes())+':'+P(now.getSeconds());
  var clk=document.getElementById('liveClock2');if(clk)clk.textContent=ts;
+ var dk=todayKey();
+ if(dk!==_lastDayKey){
+  _lastDayKey=dk;_lastSlotKey='';
+  renderPhaseProgress();renderKeyNodes();renderTopMeta();renderLiveBanner();renderCheckInBar();
+  if(typeof renderTodayPanel==='function')renderTodayPanel();
+  renderTopMeta();
+  return;
+ }
  var cur=getCurrentSlot(),ph=getCurrentPhase();
- var slotKey=(cur.slot?cur.slot.id:(cur.nextSlot?'next-'+cur.nextSlot.id:'rest'))+'|'+todayKey()+'|'+(ph?ph.id:'')+'|'+Object.keys(getTodayCheckins()).sort().join(',');
- if(slotKey!==_lastSlotKey||now.getSeconds()===0){_lastSlotKey=slotKey;renderLiveBanner();renderCheckInBar()}
+ var slotKey=(cur.slot?cur.slot.id:(cur.nextSlot?'next-'+cur.nextSlot.id:'rest'))+'|'+dk+'|'+(ph?ph.id:'')+'|'+Object.keys(getTodayCheckins()).sort().join(',');
+ if(slotKey!==_lastSlotKey||now.getSeconds()===0){_lastSlotKey=slotKey;renderLiveBanner();renderCheckInBar();if(typeof renderTodayPanel==='function')renderTodayPanel()}
 }
 
 // ═══════════════════════════════════
@@ -2943,7 +3078,7 @@ function init(){
  var d=loadData();draw(d);
  renderAdvisorSection();
  renderTools();buildModuleMap();renderModuleGrid();renderPhaseProgress();renderKeyNodes();renderTopMeta();
- renderLiveBanner();renderCheckInBar();updateStatus(d);updateCountdown();
+ _lastDayKey=todayKey();renderLiveBanner();renderCheckInBar();if(typeof renderTodayPanel==='function')renderTodayPanel();updateStatus(d);updateCountdown();
  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&document.getElementById('modalOverlay').classList.contains('open'))closeModule();});
  window.addEventListener('scroll',updateScrollProgress,{passive:true});
  updateScrollProgress();

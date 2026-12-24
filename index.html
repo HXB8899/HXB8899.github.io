@@ -1228,6 +1228,29 @@ img,svg,video{max-width:100%;height:auto}
  .tp-tag{padding:3px 7px}
 }
 
+
+/* ═══════════════════════════════════════════════════════════
+   v6.3 · 每日忠告（每天自动换一句，用来警醒）
+   ═══════════════════════════════════════════════════════════ */
+.advice-wrap{max-width:1440px;margin:0 auto;padding:0 48px 14px}
+.advice-card{background:#1d1c18;color:#f3eee2;border:1px solid rgba(214,168,74,.38);border-left:5px solid #d6a84a;border-radius:14px;padding:18px 22px;box-shadow:0 10px 28px rgba(23,21,15,.12)}
+.adv-top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:8px}
+.adv-kicker{font-family:var(--font-num);font-size:16px;font-weight:700;letter-spacing:.12em;color:#d6a84a}
+.adv-date{font-size:16px;color:rgba(243,238,226,.72)}
+.adv-quote{font-family:var(--font-serif);font-size:22px;line-height:1.7;font-weight:700;color:#fcfaf6;letter-spacing:.01em}
+.adv-foot{font-size:16px;line-height:1.7;color:rgba(243,238,226,.68);margin-top:8px}
+@media(min-width:901px) and (max-width:1200px){.advice-wrap{padding-left:32px;padding-right:32px}}
+@media(max-width:900px){
+ .advice-wrap{padding-left:20px;padding-right:20px}
+ .advice-card{padding:16px 18px}
+ .adv-quote{font-size:20px}
+}
+@media(max-width:700px){
+ .advice-wrap{padding-left:16px;padding-right:16px}
+ .advice-card{padding:14px 14px;border-radius:12px}
+ .adv-quote{font-size:19px;line-height:1.65}
+}
+
 </style>
 </head>
 <body>
@@ -1294,6 +1317,9 @@ img,svg,video{max-width:100%;height:auto}
 <!-- ═══ KEY NODES ═══ -->
 <div class="ci-bar"><div class="chips" id="keyNodes"></div></div>
 
+<!-- ═══ DAILY ADVICE ═══ -->
+<div class="advice-wrap"><div class="advice-card" id="dailyAdvice"></div></div>
+
 <!-- ═══ TODAY TIMELINE ═══ -->
 <div class="today-wrap"><div class="today-panel" id="todayPanel"></div></div>
 
@@ -1325,7 +1351,7 @@ img,svg,video{max-width:100%;height:auto}
  </div>
 </div>
 
-<div class="ft" id="footerText">数据来源：西建大研究生院 yzb.xauat.edu.cn · 人工智能与机器人学院 xkxy.xauat.edu.cn · 研招网 yz.chsi.com.cn<br>官方数据核验至 2026-12-17（2025/2026/2027 专业目录、2027 简章、2027 推免名单、2026 复试名单、初试参考书目表、2027 科目调整公告）｜规划：2026-12-20 重构版（目标 330）· 打卡/复盘/专注数据存储在浏览器本地<br><span style="color:#a9a39a">看板 v6.2 · 2026-12-21｜主页新增「今日任务与时间规划」时间表（00:00自动切换次日、打卡同步、当前时段高亮）｜新增2027年6月双考（英语四级上午+日语六级下午）规划、报名/摸底/模拟调整节点与3–6月每日时段｜刷新监控升级：本机刷新服务真实抓取成绩/分数线/复试录取/招生页面并做内容哈希变化检测（未启动服务时自动降级浏览器连通性+全页重绘）｜多端自适应（PC/平板/手机独立排版，不缩放页面）｜模块化弹窗界面（备考规划/考试周与作息/数据概览/个人档案/选导师/政策链接/打卡工具）｜规划重构：删除竞赛阶段 · 七阶段规划 · 12/21–31 考试周 · 寒假 08:00–23:30 作息 · 艾宾浩斯复习 · 政治 7 月底–8 月启动 · 目标 330 分｜选导师：40 位导师 × 统考/推免名额 × 招生要求 × 在读学生与统考一志愿/推免匹配 × 学生项目成果（AI 辅助评估仅作参考）｜数据复核：2025 计划 120 · 2026 复试 37 人/均分 319；未核实项已标"待复核"</span></div>
+<div class="ft" id="footerText">数据来源：西建大研究生院 yzb.xauat.edu.cn · 人工智能与机器人学院 xkxy.xauat.edu.cn · 研招网 yz.chsi.com.cn<br>官方数据核验至 2026-12-17（2025/2026/2027 专业目录、2027 简章、2027 推免名单、2026 复试名单、初试参考书目表、2027 科目调整公告）｜规划：2026-12-20 重构版（目标 330）· 打卡/复盘/专注数据存储在浏览器本地<br><span style="color:#a9a39a">看板 v6.3 · 2026-12-24｜主页新增「每日警醒」忠告（每天自动换一句，00:00同步切换）｜主页新增「今日任务与时间规划」时间表（00:00自动切换次日、打卡同步、当前时段高亮）｜新增2027年6月双考（英语四级上午+日语六级下午）规划、报名/摸底/模拟调整节点与3–6月每日时段｜刷新监控升级：本机刷新服务真实抓取成绩/分数线/复试录取/招生页面并做内容哈希变化检测（未启动服务时自动降级浏览器连通性+全页重绘）｜多端自适应（PC/平板/手机独立排版，不缩放页面）｜模块化弹窗界面（备考规划/考试周与作息/数据概览/个人档案/选导师/政策链接/打卡工具）｜规划重构：删除竞赛阶段 · 七阶段规划 · 12/21–31 考试周 · 寒假 08:00–23:30 作息 · 艾宾浩斯复习 · 政治 7 月底–8 月启动 · 目标 330 分｜选导师：40 位导师 × 统考/推免名额 × 招生要求 × 在读学生与统考一志愿/推免匹配 × 学生项目成果（AI 辅助评估仅作参考）｜数据复核：2025 计划 120 · 2026 复试 37 人/均分 319；未核实项已标"待复核"</span></div>
 
 <button class="rb" id="refreshBtn" onclick="refreshAll()" title="刷新全部数据：优先调用本机刷新服务（成绩/分数线/录取/招生内容级），未启动则浏览器连通性检测 + 全页重绘" aria-label="刷新全部数据"><span class="btn-icon">⟳</span> 刷新</button>
 <div class="si"><span class="sd so" id="dot"></span><span id="status">就绪</span></div>
@@ -1792,6 +1818,86 @@ function getCheckinStreak(){
  return streak;
 }
 function getMonthCheckins(year,month){var ci=loadCheckins(),result={},days=new Date(year,month+1,0).getDate();for(var d=1;d<=days;d++){var k=year+'-'+String(month+1).padStart(2,'0')+'-'+String(d).padStart(2,'0');var day=ci[k];result[k]=(day&&Object.keys(day).length>0)?Object.keys(day).length:0}return result}
+
+// ═══════════════════════════════════
+// RENDER: Daily Advice（每日忠告，按日期自动切换）
+// ═══════════════════════════════════
+var DAILY_ADVICE=[
+ '计划改十遍，不如坐到桌前做完一节英语。',
+ '你不是没时间，你只是把最重要的事排在了最后。',
+ '今天偷的懒，9 月会连本带利还回来。',
+ '英语断一天是休息，断三天就是重新开始。',
+ '状态不是等来的，是坐下来学 10 分钟后才出现的。',
+ '别用“明天状态好”安慰自己，明天有明天的任务。',
+ '基础差不可怕，每天都知道差却不动才可怕。',
+ '数一和英一不会因为焦虑变简单，只会因为每天坚持变简单。',
+ '今天少刷十分钟手机，晚上少欠十分钟债。',
+ '打卡不是为了好看，是为了证明你今天真的学了。',
+ '期末周也要保住英语 1 节，这是底线不是加分项。',
+ '计划可以温和，执行不能放水。',
+ '课听懂了不算会，题做对了才算数。',
+ '错题不看第二遍，等于没做过。',
+ '今天不复习昨天，明天就要花双倍时间重学。',
+ '考研拼的不是谁睡得少，是谁每天都能稳定推进。',
+ '累了可以歇，但别在最该打基础的时候长期停摆。',
+ '2028 年的录取通知书，是今天这一小时换来的。',
+ '自己选的路，别用“我不自律”当借口。',
+ '自律不是天生的，是把手机放远、按点坐下练出来的。',
+ '每天完成底线，就有资格休息；没完成，先别急着玩。',
+ '不要等到 3 月才后悔寒假没学好高数。',
+ '英语阅读看不懂，就回去背单词；单词背不下去，就先读一句。',
+ '每天只和昨天的自己比：今天多学一节，就是赢。',
+ '期末三科要过，英语不能归零，数学寒假必须启动。',
+ '你不是差在智商，你差在把“知道”变成“做到”。',
+ '想上岸的人很多，能每天 8 点坐到桌前的人很少。',
+ '今天欠的债，不会因为改计划就消失。',
+ '别在计划上追求完美，在执行上允许打折。',
+ '读不下去的时候，先做最简单的那一项，启动比完美重要。',
+ '每完成一项就打个勾，你需要的不是焦虑，是完成感。',
+ '现在多睡一小时懒觉，12 月可能少一道上岸的保险。',
+ '高数基础是地基，地基塌了，后面线代概率全白搭。',
+ '计算机三级一年就这一次机会，别拖到 3 月中旬才慌。',
+ '单词书不会自己变薄，翻一页是一页。',
+ '所有“明天补”的承诺，最后都会变成月底的崩溃。',
+ '每周末检查一次进度，落后就补，不要假装没看见。',
+ '你可以慢，但不能停；可以累，但不能退。',
+ '不要把时间花在纠结选哪本书上，选定一本做完。',
+ '真正的竞争对手不是别人，是那个总想再拖五分钟的你。',
+ '睡够 7.5 小时，比熬夜到两点装努力更有用。',
+ '今天认真做完一套题，比刷十套只对答案强。',
+ '考研最怕的不是基础差，是基础差还不肯每天补。',
+ '你能坚持完这个寒假，春天就会轻松很多。',
+ '每天先做最不想做的那一科，做完一天就顺了。',
+ '不要把“还有 359 天”当成拖延的理由。',
+ '你现在的每一天，都在决定明年 12 月的分数。',
+ '计划不是写给谁看的，是拿来一条条完成的。',
+ '少一点内耗，多一点行动；不会的题标出来，明天查。',
+ '完成比完美重要，坚持比爆发可靠。',
+ '如果今天只能完成三件事，优先英语、数学和错题。',
+ '你休息时别人在学，你焦虑时别人还在学。',
+ '不用每天感动自己，只要每天完成该做的。',
+ '错题本不是抄题本，写错因才有用。',
+ '今天不开始，明天只会更不想开始。',
+ '把手机放远一点，把目标拉近一点。',
+ '期末结束不是终点，是寒假真正战斗的开始。',
+ '别怕进度慢，怕的是你自己先放弃。',
+ '你每完成一个小节，就离西建大近一步。',
+ '记住你为什么开始：2028，西建大，控制工程。'
+];
+function renderDailyAdvice(){
+ var el=document.getElementById('dailyAdvice');if(!el)return;
+ var now=new Date();
+ var dayIndex=Math.floor((Date.UTC(now.getFullYear(),now.getMonth(),now.getDate())-Date.UTC(now.getFullYear(),0,0))/86400000);
+ var idx=dayIndex%DAILY_ADVICE.length;
+ var quote=DAILY_ADVICE[idx];
+ var dow=['周日','周一','周二','周三','周四','周五','周六'][now.getDay()];
+ var exam=new Date(2027,11,18,8,30),dl=Math.ceil((exam-now)/86400000);
+ var dateTxt=now.getFullYear()+'-'+String(now.getMonth()+1).padStart(2,'0')+'-'+String(now.getDate()).padStart(2,'0')+' '+dow+' · 距初试 '+dl+' 天';
+ var h='<div class="adv-top"><span class="adv-kicker">DAILY REMINDER · 今日警醒</span><span class="adv-date">'+dateTxt+'</span></div>';
+ h+='<div class="adv-quote">「'+quote+'」</div>';
+ h+='<div class="adv-foot">今天的最低底线：把「今日安排」里的打卡项全部完成，23:30 前睡。不改计划，只执行。</div>';
+ el.innerHTML=h;
+}
 
 // ═══════════════════════════════════
 // RENDER: Today Panel（今日任务与时间规划）
@@ -2458,6 +2564,7 @@ async function refreshAll(silent){
   _lastPolicyResults=policyResults;
   try{
    renderPolicyCard(policyResults,changedPages);
+   if(typeof renderDailyAdvice==='function')renderDailyAdvice();
    renderPhaseProgress();renderKeyNodes();renderTopMeta();renderLiveBanner();renderCheckInBar();updateCountdown();updateStatus(d);
    if(typeof renderWeekBars==='function')renderWeekBars();
    if(typeof renderTimer==='function')renderTimer();
@@ -2560,6 +2667,7 @@ function updateAllClocks(){
   _lastDayKey=dk;_lastSlotKey='';
   renderPhaseProgress();renderKeyNodes();renderTopMeta();renderLiveBanner();renderCheckInBar();
   if(typeof renderTodayPanel==='function')renderTodayPanel();
+  if(typeof renderDailyAdvice==='function')renderDailyAdvice();
   renderTopMeta();
   return;
  }
@@ -3148,7 +3256,7 @@ function init(){
  var d=loadData();draw(d);
  renderAdvisorSection();
  renderTools();buildModuleMap();renderModuleGrid();renderPhaseProgress();renderKeyNodes();renderTopMeta();
- _lastDayKey=todayKey();renderLiveBanner();renderCheckInBar();if(typeof renderTodayPanel==='function')renderTodayPanel();updateStatus(d);updateCountdown();
+ _lastDayKey=todayKey();renderDailyAdvice();renderLiveBanner();renderCheckInBar();if(typeof renderTodayPanel==='function')renderTodayPanel();updateStatus(d);updateCountdown();
  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&document.getElementById('modalOverlay').classList.contains('open'))closeModule();});
  window.addEventListener('scroll',updateScrollProgress,{passive:true});
  updateScrollProgress();

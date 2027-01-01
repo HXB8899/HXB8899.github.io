@@ -1251,6 +1251,73 @@ img,svg,video{max-width:100%;height:auto}
  .adv-quote{font-size:19px;line-height:1.65}
 }
 
+/* ═══════════════════════════════════════════════════════════
+   v6.10 · 课程表（与计划日程引擎 getSlotsForDate 实时联动）
+   ═══════════════════════════════════════════════════════════ */
+.tt-toolbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:4px 0 14px}
+.tt-navbtn{font-family:inherit;font-size:16px;padding:6px 12px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;cursor:pointer;min-height:34px;white-space:nowrap}
+.tt-navbtn:hover{border-color:var(--seal);color:var(--seal)}
+.tt-month{font-family:var(--font-serif);font-size:20px;font-weight:700;color:var(--ink);min-width:116px;text-align:center;letter-spacing:.02em}
+.tt-today-btn{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.tt-today-btn:hover{background:var(--seal);border-color:var(--seal);color:#fff}
+.tt-date{font-family:inherit;font-size:16px;padding:5px 10px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);min-height:34px}
+.tt-cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.tt-dow{font-size:16px;color:var(--muted);text-align:center;padding:4px 0 6px;letter-spacing:.08em}
+.tt-cell{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:3px;min-height:78px;padding:7px 8px 6px 10px;border:1px solid var(--line);border-radius:10px;background:var(--card);cursor:pointer;text-align:left;font-family:inherit;color:var(--ink);overflow:hidden;transition:border-color .15s var(--ease),background .15s var(--ease)}
+.tt-cell:hover{border-color:var(--seal)}
+.tt-cell.empty{visibility:hidden;pointer-events:none}
+.tt-cell.out{background:transparent;border-style:dashed;opacity:.5}
+.tt-cell .tt-dnum{font-family:var(--font-num);font-size:16px;font-weight:700;line-height:1.2}
+.tt-cell .tt-ph{position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--pc,transparent);opacity:.9}
+.tt-cell.today{border-color:var(--seal);box-shadow:0 0 0 1px var(--seal) inset}
+.tt-cell.today .tt-dnum{color:var(--seal)}
+.tt-cell .tt-today-tag{position:absolute;right:6px;top:7px;font-size:16px;color:var(--seal);font-weight:700;line-height:1}
+.tt-cell.sel{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.tt-cell.sel .tt-dnum,.tt-cell.sel .tt-today-tag{color:var(--paper)}
+.tt-cell .tt-sum{font-size:16px;line-height:1.35;color:var(--sub);overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.tt-cell.sel .tt-sum{color:rgba(255,255,255,.78)}
+.tt-cell .tt-hrs{font-family:var(--font-num);font-size:16px;color:var(--sub);margin-top:auto;letter-spacing:.01em}
+.tt-cell.sel .tt-hrs{color:rgba(255,255,255,.85)}
+.tt-detail{margin-top:16px;border:1px solid var(--line);border-radius:12px;padding:16px 18px;background:var(--soft)}
+.tt-dhead{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.tt-dtitle{font-family:var(--font-serif);font-size:21px;font-weight:700;color:var(--ink)}
+.tt-dstats{display:flex;gap:8px;flex-wrap:wrap;margin:2px 0 12px}
+.tt-stat{font-size:16px;padding:4px 10px;border-radius:999px;border:1px solid var(--line-2);background:var(--card);color:var(--sub);white-space:nowrap}
+.tt-stat b{font-family:var(--font-num);color:var(--ink)}
+.tt-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 22px}
+.tt-row{display:grid;grid-template-columns:max-content minmax(0,1fr) auto;gap:10px;align-items:center;padding:6px 10px;border-left:3px solid var(--line);border-radius:6px;background:var(--card);min-width:0}
+.tt-row .tt-time{font-family:var(--font-num);font-size:16px;font-weight:700;color:var(--ink);white-space:nowrap}
+.tt-row .tt-lbl{font-size:16px;line-height:1.5;color:var(--ink);overflow-wrap:anywhere}
+.tt-row .tt-tp{font-size:16px;padding:2px 8px;border-radius:999px;border:1px solid var(--line-2);color:var(--sub);background:var(--card);white-space:nowrap}
+.tt-row.t-math{border-left-color:#60a5fa}
+.tt-row.t-english{border-left-color:var(--seal)}
+.tt-row.t-task{border-left-color:#3A554B}
+.tt-row.t-review{border-left-color:#8A6828}
+.tt-row.t-rest{border-left-color:var(--line);opacity:.72}
+.tt-row.t-class{border-left-color:#5A4468;background:var(--blue-soft)}
+.tt-row.t-exam{border-left-color:var(--seal);background:var(--ochre-soft)}
+.tt-row.t-optional{border-left-style:dashed}
+.tt-empty{font-size:16px;color:var(--muted);padding:12px 4px}
+.tt-hint{font-size:16px;color:var(--muted);line-height:1.7;margin-top:12px}
+.tt-openbtn{margin-left:8px;vertical-align:middle}
+@media(max-width:900px){
+ .tt-list{grid-template-columns:1fr;gap:5px}
+ .tt-cell{min-height:68px;padding:6px 6px 5px 9px}
+}
+@media(max-width:700px){
+ .tt-cal{gap:4px}
+ .tt-cell{min-height:54px;border-radius:8px;padding:5px 4px 4px 7px}
+ .tt-cell .tt-sum{display:none}
+ .tt-month{font-size:18px;min-width:96px}
+ .tt-detail{padding:12px}
+ .tt-dtitle{font-size:19px}
+}
+@media(max-width:480px){
+ .tt-navbtn{padding:5px 9px}
+ .tt-cell{min-height:48px}
+ .tt-row{padding:5px 6px;gap:6px}
+}
+
 </style>
 </head>
 <body>
@@ -1277,12 +1344,13 @@ img,svg,video{max-width:100%;height:auto}
  <div class="section-nav-inner">
   <button class="nav-btn" onclick="navOpen('top',this)"><span class="nb-ico">01</span>今日任务</button>
   <button class="nav-btn" onclick="navOpen('plan',this)"><span class="nb-ico">02</span>备考规划</button>
-  <button class="nav-btn" onclick="navOpen('schedule',this)"><span class="nb-ico">03</span>作息安排</button>
-  <button class="nav-btn" onclick="navOpen('data',this)"><span class="nb-ico">04</span>数据概览</button>
-  <button class="nav-btn" onclick="navOpen('profile',this)"><span class="nb-ico">05</span>个人档案</button>
-  <button class="nav-btn" onclick="navOpen('advisor',this)"><span class="nb-ico">06</span>选导师</button>
-  <button class="nav-btn" onclick="navOpen('policy',this)"><span class="nb-ico">07</span>政策链接</button>
-  <button class="nav-btn" onclick="navOpen('tools',this)"><span class="nb-ico">08</span>打卡工具</button>
+  <button class="nav-btn" onclick="navOpen('timetable',this)"><span class="nb-ico">03</span>课程表</button>
+  <button class="nav-btn" onclick="navOpen('schedule',this)"><span class="nb-ico">04</span>作息安排</button>
+  <button class="nav-btn" onclick="navOpen('data',this)"><span class="nb-ico">05</span>数据概览</button>
+  <button class="nav-btn" onclick="navOpen('profile',this)"><span class="nb-ico">06</span>个人档案</button>
+  <button class="nav-btn" onclick="navOpen('advisor',this)"><span class="nb-ico">07</span>选导师</button>
+  <button class="nav-btn" onclick="navOpen('policy',this)"><span class="nb-ico">08</span>政策链接</button>
+  <button class="nav-btn" onclick="navOpen('tools',this)"><span class="nb-ico">09</span>打卡工具</button>
  </div>
 </nav>
 
@@ -1351,7 +1419,7 @@ img,svg,video{max-width:100%;height:auto}
  </div>
 </div>
 
-<div class="ft" id="footerText">数据来源：西建大研究生院 yzb.xauat.edu.cn · 人工智能与机器人学院 xkxy.xauat.edu.cn · 研招网 yz.chsi.com.cn<br>官方数据核验至 2026-12-17（2025/2026/2027 专业目录、2027 简章、2027 推免名单、2026 复试名单、初试参考书目表、2027 科目调整公告）｜规划：2026-12-20 重构版（目标 330）· 打卡/复盘/专注数据存储在浏览器本地<br><span style="color:#a9a39a">看板 v6.9.1 · 2027-01-01｜修复：加背日晚加背（20:10–21:10）与「计算机错题整理 20:40–21:10」时段重叠 → 加背日把计算机对答案+错题整理并入下午（三级 15:30–16:45，对答案+错题 16:45–17:15）｜看板 v6.9 · 2027-01-01｜修正：英语实际进度只到 Unit1-3（12/26 仅 Unit1-3，12/31 复习），1/2 主背从第一单元第四节 Unit1-4 开始，晚间加背 Unit2-1；加背日改为 1/2、1/4、1/5、1/6、1/9、1/23、1/25、1/27、1/28，1/29 收完 40 节｜看板 v6.8 · 2026-12-27｜微调：① 四级词验收看结果不看节数——1/31 抽查正确率≥80%、核心词能默写，不达标 2/1 后先补词再切考研词｜② 6/30 关口拆两步：4 月底先保线代、概率不被挤，5 月落后则 6 月直接砍日语六级和计算机三级收尾，不拖累高数二轮+883 二轮｜铁律⑤砍任务顺序修正为先砍日语六级→计算机三级→大学课→寒假C语言保温，数英883主线永不砍｜看板 v6.7 · 2026-12-27｜新增「规划总纲 · 定调」：目标330拆解到科目优先级 + 六条铁律 + 改计划三问裁决标准｜英语改为考后再背：12/27–12/30 停背，12/31 考后学 Unit1-3（到 Unit1-3）；四级词加背日 1/2、1/4、1/5、1/6、1/9、1/23、1/25、1/27、1/28，1/29 完成40节、1/30 缓冲，确保 2/1 前结束｜主页新增「每日警醒」忠告（每天自动换一句，00:00同步切换）｜主页新增「今日任务与时间规划」时间表（00:00自动切换次日、打卡同步、当前时段高亮）｜新增2027年6月双考（英语四级上午+日语六级下午）规划、报名/摸底/模拟调整节点与3–6月每日时段｜刷新监控升级：本机刷新服务真实抓取成绩/分数线/复试录取/招生页面并做内容哈希变化检测（未启动服务时自动降级浏览器连通性+全页重绘）｜多端自适应（PC/平板/手机独立排版，不缩放页面）｜模块化弹窗界面（备考规划/考试周与作息/数据概览/个人档案/选导师/政策链接/打卡工具）｜规划重构：删除竞赛阶段 · 七阶段规划 · 12/21–31 考试周 · 寒假 08:00–23:30 作息 · 艾宾浩斯复习 · 政治 7 月底–8 月启动 · 目标 330 分｜选导师：40 位导师 × 统考/推免名额 × 招生要求 × 在读学生与统考一志愿/推免匹配 × 学生项目成果（AI 辅助评估仅作参考）｜数据复核：2025 计划 120 · 2026 复试 37 人/均分 319；未核实项已标"待复核"</span></div>
+<div class="ft" id="footerText">数据来源：西建大研究生院 yzb.xauat.edu.cn · 人工智能与机器人学院 xkxy.xauat.edu.cn · 研招网 yz.chsi.com.cn<br>官方数据核验至 2026-12-17（2025/2026/2027 专业目录、2027 简章、2027 推免名单、2026 复试名单、初试参考书目表、2027 科目调整公告）｜规划：2026-12-20 重构版（目标 330）· 打卡/复盘/专注数据存储在浏览器本地<br><span style="color:#a9a39a">看板 v6.10 · 2027-01-01｜新增「课程表」模块：与计划同一套日程引擎联动的月历（2026.12–2027.12），点任意一天看当天全部课程/时段/科目时长，可切换月份、前一天/后一天、日期框直达；今日任务面板加了「打开课程表」入口｜看板 v6.9.1 · 2027-01-01｜修复：加背日晚加背（20:10–21:10）与「计算机错题整理 20:40–21:10」时段重叠 → 加背日把计算机对答案+错题整理并入下午（三级 15:30–16:45，对答案+错题 16:45–17:15）｜看板 v6.9 · 2027-01-01｜修正：英语实际进度只到 Unit1-3（12/26 仅 Unit1-3，12/31 复习），1/2 主背从第一单元第四节 Unit1-4 开始，晚间加背 Unit2-1；加背日改为 1/2、1/4、1/5、1/6、1/9、1/23、1/25、1/27、1/28，1/29 收完 40 节｜看板 v6.8 · 2026-12-27｜微调：① 四级词验收看结果不看节数——1/31 抽查正确率≥80%、核心词能默写，不达标 2/1 后先补词再切考研词｜② 6/30 关口拆两步：4 月底先保线代、概率不被挤，5 月落后则 6 月直接砍日语六级和计算机三级收尾，不拖累高数二轮+883 二轮｜铁律⑤砍任务顺序修正为先砍日语六级→计算机三级→大学课→寒假C语言保温，数英883主线永不砍｜看板 v6.7 · 2026-12-27｜新增「规划总纲 · 定调」：目标330拆解到科目优先级 + 六条铁律 + 改计划三问裁决标准｜英语改为考后再背：12/27–12/30 停背，12/31 考后学 Unit1-3（到 Unit1-3）；四级词加背日 1/2、1/4、1/5、1/6、1/9、1/23、1/25、1/27、1/28，1/29 完成40节、1/30 缓冲，确保 2/1 前结束｜主页新增「每日警醒」忠告（每天自动换一句，00:00同步切换）｜主页新增「今日任务与时间规划」时间表（00:00自动切换次日、打卡同步、当前时段高亮）｜新增2027年6月双考（英语四级上午+日语六级下午）规划、报名/摸底/模拟调整节点与3–6月每日时段｜刷新监控升级：本机刷新服务真实抓取成绩/分数线/复试录取/招生页面并做内容哈希变化检测（未启动服务时自动降级浏览器连通性+全页重绘）｜多端自适应（PC/平板/手机独立排版，不缩放页面）｜模块化弹窗界面（备考规划/考试周与作息/数据概览/个人档案/选导师/政策链接/打卡工具）｜规划重构：删除竞赛阶段 · 七阶段规划 · 12/21–31 考试周 · 寒假 08:00–23:30 作息 · 艾宾浩斯复习 · 政治 7 月底–8 月启动 · 目标 330 分｜选导师：40 位导师 × 统考/推免名额 × 招生要求 × 在读学生与统考一志愿/推免匹配 × 学生项目成果（AI 辅助评估仅作参考）｜数据复核：2025 计划 120 · 2026 复试 37 人/均分 319；未核实项已标"待复核"</span></div>
 
 <button class="rb" id="refreshBtn" onclick="refreshAll()" title="刷新全部数据：优先调用本机刷新服务（成绩/分数线/录取/招生内容级），未启动则浏览器连通性检测 + 全页重绘" aria-label="刷新全部数据"><span class="btn-icon">⟳</span> 刷新</button>
 <div class="si"><span class="sd so" id="dot"></span><span id="status">就绪</span></div>
@@ -1964,7 +2032,7 @@ function renderTodayPanel(){
  }
  var items=slots.map(itemHtml),half=Math.ceil(items.length/2);
  h+='<div class="tp-cols"><div class="tp-col">'+items.slice(0,half).join('')+'</div><div class="tp-col">'+items.slice(half).join('')+'</div></div>';
- h+='<div class="tp-note">每天 00:00 自动切换次日计划与任务；打卡按钮与顶部打卡条同步；点击下方「考试周与作息」「备考规划」等模块可查看完整规则。</div>';
+ h+='<div class="tp-note">每天 00:00 自动切换次日计划与任务；打卡按钮与顶部打卡条同步；点击下方「考试周与作息」「备考规划」等模块可查看完整规则。<button type="button" class="tt-navbtn tt-openbtn" onclick="openModule(\'timetable\')">打开课程表 · 看任意一天 →</button></div>';
  el.innerHTML=h;
 }
 
@@ -2270,6 +2338,10 @@ function draw(d){
  h+='<div class="note nb2"><b>六条铁律（写死，不接受违反）：</b><br>① <b>数学不断档</b>：连续 2 天没碰数学＝违规；任何一天只能保一科时，保数学。<br>② <b>英语可停但必须报备回补</b>：停 ≤2 天自主决定；<b>停 ≥3 天先定好回补日和单日上限</b>（本次 12/27–12/30 停背 4 天 → 12/31 当天 1 节 + 1 月 9 个加背日，1/29 收完 40 节，已写进日程）；<b>40 节验收看结果不看节数</b>：1/31 抽查正确率≥80%、核心词能默写，不达标 2/1 后先补词再切考研词。<br>③ <b>单日英语新课 ≤2 小节</b>（≈100–120 新词）；复习永远优先于新词，复习被挤掉的那天不许加新节。<br>④ <b>睡眠红线</b>：23:30 前睡、≥7.5 小时、每天午休 30–60min；周日下午半休（周日晚只复盘）。连续 3 天完成率&lt;60% → 自动减量休息，不许硬扛。<br>⑤ <b>只做等价置换</b>：任何新增任务必须先砍掉一个旧任务；砍的顺序：日语六级 → 计算机三级套题 → 大学课程 → 寒假 C语言保温时段（30min 隔天那档）；<b>数学、英语、883 主线永不砍</b>（C语言是 883 的 150 分科目，3 月后属主线）。<br>⑥ <b>检查点不达标 → 触发预案而不是硬撑</b>：2/20 高数&lt;75% → 停 C 语言+减计算机套题；2/28 未完成 → 延至 3/7 并再砍计算机；4/30 线代、5/31 概率；6/30 高数二轮+883 二轮<b>拆两步把关</b>——4 月底先保线代、概率不被挤掉，5 月若进度落后，6 月直接砍日语六级和计算机三级收尾，绝不拿高数二轮和 883 二轮的时间去填别科。每道关口都有下一刀。</div>';
  h+='<div class="note np"><b>改计划的裁决标准（三问）：</b>你想停/加/换任何一项，先答三问 —— ① 缺口哪天补回？② 拿什么换（砍谁）？③ 睡眠和休息保没保？三问答不上或与 330 目标冲突，<b>直接拒绝</b>。已批例外：12/27–12/30 停背（冻结，12/31 起按表执行，不得再延）。<br><b>当前判定：</b>规划有效，在轨道上——12/25 已完成 Unit1-2；12/31 已完成 Unit1-3；下个硬关口：1/2 寒假第一天数学全速启动，英语从 Unit1-4 接上。</div></div>';
 
+ // ── Card 7.9: Timetable ──
+ h+='<div class="card fw" id="sec-timetable"><h2>课程表 · 计划内任意一天<span class="tag t27">联动计划</span></h2>';
+ h+='<div id="ttRoot"><div class="tt-empty">课程表加载中…</div></div></div>';
+
  // ── Card 8: 7-Phase Plan ──
  h+='<div class="card fw"><h2>备考总规划 · 七阶段<span class="tag t27">目标 330</span></h2>';
  h+='<div class="note ng"><b>优先级：</b>数学 ≈ 英语 &gt; 计算机三级 &gt; C语言；目标总分 <b>330</b>（政治60 / 英一50 / 数一100 / 883 C语言120），底线单科全过。<b>计算机只报三级（36套），不报四级</b>；政治7月底–8月启动。</div>';
@@ -2439,6 +2511,7 @@ function draw(d){
  h+='</div></div>';
 
  document.getElementById('grid').innerHTML=h;
+ if(typeof renderTimetable==='function')renderTimetable();
  if(typeof buildModuleMap==='function'){buildModuleMap();renderModuleGrid();if(reopen)openModule(reopen);}
 }
 
@@ -2706,18 +2779,120 @@ function toggleAutoRefresh(){
 }
 
 // ═══════════════════════════════════
+// TIMETABLE · 与计划日程引擎 getSlotsForDate 实时联动的课程表
+// ═══════════════════════════════════
+var TT_MIN='2026-12-20',TT_MAX='2027-12-19';
+var TT_STATE={ym:'',sel:''};
+var TT_TYPE_NAME={math:'数学',english:'英语',task:'任务',review:'复盘',rest:'休息',class:'上课',exam:'考试',optional:'可选'};
+function ttKey(y,m,d){return y+'-'+String(m).padStart(2,'0')+'-'+String(d).padStart(2,'0')}
+function ttClamp(s){if(s<TT_MIN)return TT_MIN;if(s>TT_MAX)return TT_MAX;return s}
+function ttMinutes(t){var m=String(t||'').match(/^(\d{1,2}):(\d{2})\s*-\s*(\d{1,2}):(\d{2})$/);if(!m)return 0;var a=(+m[1])*60+(+m[2]),b=(+m[3])*60+(+m[4]);if(b<=a)b+=1440;return b-a}
+function ttStart(t){var m=String(t||'').match(/^(\d{1,2}):(\d{2})\s*-\s*(\d{1,2}):(\d{2})$/);return m?(+m[1])*60+(+m[2]):9999}
+function ttHM(mins){var h=Math.floor(mins/60),m=mins%60;return h+(m?'h'+String(m).padStart(2,'0'):'h')}
+function ttInitState(){if(TT_STATE.ym&&TT_STATE.sel)return;TT_STATE.sel=ttClamp(todayKey());TT_STATE.ym=TT_STATE.sel.slice(0,7)}
+function ttShiftMonth(delta){ttInitState();var p=TT_STATE.ym.split('-');var d=new Date(+p[0],+p[1]-1+delta,1);var ym=ttKey(d.getFullYear(),d.getMonth()+1,1).slice(0,7);if(ym<'2026-12')ym='2026-12';if(ym>'2027-12')ym='2027-12';TT_STATE.ym=ym;TT_STATE.sel=ttClamp(ym+'-01');renderTimetable()}
+function ttToday(){TT_STATE.sel=ttClamp(todayKey());TT_STATE.ym=TT_STATE.sel.slice(0,7);renderTimetable()}
+function ttSelect(ds){TT_STATE.sel=ttClamp(ds);TT_STATE.ym=TT_STATE.sel.slice(0,7);renderTimetable()}
+function ttStep(delta){ttInitState();var p=TT_STATE.sel.split('-');var d=new Date(+p[0],+p[1]-1,+p[2]+delta);ttSelect(ttKey(d.getFullYear(),d.getMonth()+1,d.getDate()))}
+function ttJump(v){if(!v||!/^\d{4}-\d{2}-\d{2}$/.test(v))return;ttSelect(v)}
+function ttDaySummary(slots){
+ var subs=[],study=0,flags={};
+ slots.forEach(function(s){
+  if(s.type!=='rest')study+=ttMinutes(s.time);
+  var lb=s.label||'';
+  if(s.type==='math')flags.math=1;
+  else if(s.type==='english')flags.english=1;
+  else if(s.type==='task'){if(/计算机|三级/.test(lb))flags.comp=1;else if(/C语言/i.test(lb))flags.c=1;else flags.task=1}
+  else if(s.type==='class')flags.cls=1;else if(s.type==='exam')flags.exam=1;else if(s.type==='review')flags.rev=1;
+ });
+ if(flags.math)subs.push('数');if(flags.english)subs.push('英');if(flags.task)subs.push('专');if(flags.comp)subs.push('计');if(flags.c)subs.push('C');if(flags.cls)subs.push('课');if(flags.exam)subs.push('考');if(flags.rev)subs.push('复');
+ return {subs:subs.join(''),study:study};
+}
+function ttDetailHtml(ds){
+ var p=ds.split('-'),y=+p[0],m=+p[1],d=+p[2];
+ var dt=new Date(y,m-1,d,9);
+ var dow=['周日','周一','周二','周三','周四','周五','周六'][dt.getDay()];
+ var ph=getPhaseForDate(dt);
+ var h='<div class="tt-detail">';
+ h+='<div class="tt-dhead">';
+ h+='<button type="button" class="tt-navbtn" onclick="ttStep(-1)" aria-label="前一天">‹ 前一天</button>';
+ h+='<div class="tt-dtitle">'+y+'年'+m+'月'+d+'日 '+dow+'</div>';
+ h+='<button type="button" class="tt-navbtn" onclick="ttStep(1)" aria-label="后一天">后一天 ›</button>';
+ if(ph)h+='<span class="tt-stat">'+tpEscape(ph.name)+'</span>';
+ h+='</div>';
+ if(!ph){h+='<div class="tt-empty">这一天不在计划范围内（计划覆盖 2026-12-20 至 2027-12-19）。</div></div>';return h}
+ var slots=getSlotsForDate(dt).slice();
+ if(!slots.length){h+='<div class="tt-empty">这一天暂无计划课程。</div></div>';return h}
+ slots.sort(function(a,b){return ttStart(a.time)-ttStart(b.time)});
+ var study=0,rest=0,cnt=0,byType={};
+ slots.forEach(function(s){var mm=ttMinutes(s.time);if(s.type==='rest')rest+=mm;else study+=mm;if(isCheckSlot(s))cnt++;byType[s.type]=(byType[s.type]||0)+mm});
+ h+='<div class="tt-dstats">';
+ h+='<span class="tt-stat">学习 <b>'+ttHM(study)+'</b></span>';
+ h+='<span class="tt-stat">休息 <b>'+ttHM(rest)+'</b></span>';
+ ['math','english','task','class','exam','review'].forEach(function(k){if(byType[k])h+='<span class="tt-stat">'+TT_TYPE_NAME[k]+' <b>'+ttHM(byType[k])+'</b></span>'});
+ h+='<span class="tt-stat">打卡项 <b>'+cnt+'</b></span>';
+ if(ds===todayKey()){var ci=getTodayCheckins();var done=slots.filter(function(s){return isCheckSlot(s)&&ci[s.id]}).length;h+='<span class="tt-stat">今日已完成 <b>'+done+'/'+cnt+'</b></span>'}
+ h+='</div>';
+ h+='<div class="tt-list">';
+ slots.forEach(function(s){
+  var t=s.type||'task';if(!TT_TYPE_NAME[t])t='task';
+  h+='<div class="tt-row t-'+t+'"><div class="tt-time">'+tpEscape(s.time||'')+'</div><div class="tt-lbl">'+tpEscape(s.label||'')+'</div><div class="tt-tp">'+(TT_TYPE_NAME[t]||'任务')+'</div></div>';
+ });
+ h+='</div></div>';
+ return h;
+}
+function renderTimetable(){
+ var root=document.getElementById('ttRoot');if(!root)return;
+ ttInitState();
+ var ym=TT_STATE.ym,sel=TT_STATE.sel;
+ var y=+ym.slice(0,4),m=+ym.slice(5,7);
+ var first=new Date(y,m-1,1),startDow=(first.getDay()+6)%7,days=new Date(y,m,0).getDate();
+ var today=todayKey();
+ var h='<div class="tt-toolbar">';
+ h+='<button type="button" class="tt-navbtn" onclick="ttShiftMonth(-1)" aria-label="上个月">‹ 上月</button>';
+ h+='<div class="tt-month">'+y+'年'+m+'月</div>';
+ h+='<button type="button" class="tt-navbtn" onclick="ttShiftMonth(1)" aria-label="下个月">下月 ›</button>';
+ h+='<button type="button" class="tt-navbtn tt-today-btn" onclick="ttToday()">回到今天</button>';
+ h+='<input type="date" class="tt-date" id="ttDateInput" min="'+TT_MIN+'" max="'+TT_MAX+'" value="'+sel+'" onchange="ttJump(this.value)" aria-label="跳到指定日期">';
+ h+='</div>';
+ h+='<div class="tt-cal">';
+ ['一','二','三','四','五','六','日'].forEach(function(w){h+='<div class="tt-dow">周'+w+'</div>'});
+ for(var i=0;i<startDow;i++)h+='<div class="tt-cell empty"></div>';
+ for(var d=1;d<=days;d++){
+  var ds=ttKey(y,m,d),dt=new Date(y,m-1,d,9);
+  var ph=getPhaseForDate(dt),slots=ph?getSlotsForDate(dt):[];
+  var info=ttDaySummary(slots);
+  var cls='tt-cell'+(ds===sel?' sel':'')+(ds===today?' today':'')+((!ph||!slots.length)?' out':'');
+  h+='<button type="button" class="'+cls+'" onclick="ttSelect(\''+ds+'\')"'+(ph?' style="--pc:'+ph.color+'"':'')+'>';
+  if(ph)h+='<span class="tt-ph"></span>';
+  h+='<span class="tt-dnum">'+d+'</span>';
+  if(ds===today)h+='<span class="tt-today-tag">今</span>';
+  if(ph&&slots.length){
+   if(info.study){h+='<span class="tt-sum">'+(info.subs||'')+'</span><span class="tt-hrs">'+ttHM(info.study)+'</span>';}
+   else{h+='<span class="tt-sum">休</span>';}
+  }
+  h+='</button>';
+ }
+ h+='</div>';
+ h+=ttDetailHtml(sel);
+ h+='<div class="tt-hint">数据与「今日任务」同一套计划日程引擎实时联动：计划一改，课程表自动跟着变。点任意日期看当天课程，也可用「前一天/后一天」或右上日期框直接跳到某天；左侧色条为所属阶段。</div>';
+ root.innerHTML=h;
+}
+
+// ═══════════════════════════════════
 // MODULE NAVIGATION + MODAL
 // ═══════════════════════════════════
 var MODULE_DEFS={
  plan:{num:'01',title:'备考规划',kicker:'STUDY PLAN · 2026.12–2027.12',desc:'规划总纲与六条铁律 · 七阶段总规划 · 2028全流程时间轴 · 月度里程碑与检查点',tag:'目标 330'},
- schedule:{num:'02',title:'考试周与作息',kicker:'EXAM WEEK & DAILY ROUTINE',desc:'12/21–12/31 考试周 · 寒假 08:00–23:30 作息 · 艾宾浩斯复习机制',tag:'当前'},
- data:{num:'03',title:'数据概览',kicker:'XAUAT 085400 DATA',desc:'初试科目/目标330 · 招生与推免 · 分数线与分数分布 · 数据核验',tag:'可溯源'},
- profile:{num:'04',title:'个人档案',kicker:'PROFILE & SWOT',desc:'荣誉奖项 → 导师映射 · 个人SWOT · 关键决策备忘',tag:'2024–2026'},
- advisor:{num:'05',title:'选导师',kicker:'ADVISOR FINDER',desc:'40位导师 · 统考/推免名额 · 招生要求 · 在读学生与项目成果',tag:'40位'},
- policy:{num:'06',title:'政策与链接',kicker:'POLICY MONITOR',desc:'官网关键页面连通性检测 · 官方链接',tag:'连通性'},
- tools:{num:'07',title:'打卡与工具',kicker:'CHECK-IN & TOOLS',desc:'本月热力图 · 专注计时 · 近7天完成率 · 每日复盘与备份',tag:'本地存储'}
+ timetable:{num:'02',title:'课程表',kicker:'TIMETABLE · 2026.12–2027.12',desc:'与计划实时联动的月历 · 点任意一天看当天课程、科目时长 · 支持跳日期',tag:'任意一天'},
+ schedule:{num:'03',title:'考试周与作息',kicker:'EXAM WEEK & DAILY ROUTINE',desc:'12/21–12/31 考试周 · 寒假 08:00–23:30 作息 · 艾宾浩斯复习机制',tag:'当前'},
+ data:{num:'04',title:'数据概览',kicker:'XAUAT 085400 DATA',desc:'初试科目/目标330 · 招生与推免 · 分数线与分数分布 · 数据核验',tag:'可溯源'},
+ profile:{num:'05',title:'个人档案',kicker:'PROFILE & SWOT',desc:'荣誉奖项 → 导师映射 · 个人SWOT · 关键决策备忘',tag:'2024–2026'},
+ advisor:{num:'06',title:'选导师',kicker:'ADVISOR FINDER',desc:'40位导师 · 统考/推免名额 · 招生要求 · 在读学生与项目成果',tag:'40位'},
+ policy:{num:'07',title:'政策与链接',kicker:'POLICY MONITOR',desc:'官网关键页面连通性检测 · 官方链接',tag:'连通性'},
+ tools:{num:'08',title:'打卡与工具',kicker:'CHECK-IN & TOOLS',desc:'本月热力图 · 专注计时 · 近7天完成率 · 每日复盘与备份',tag:'本地存储'}
 };
-var MODULE_ORDER=['plan','schedule','data','profile','advisor','policy','tools'];
+var MODULE_ORDER=['plan','timetable','schedule','data','profile','advisor','policy','tools'];
 var moduleCards={};
 var _currentModule=null;
 
@@ -2733,7 +2908,8 @@ function buildModuleMap(){
   card.__home=grid;
   var t=(card.querySelector('h2')?card.querySelector('h2').textContent:'');
   var k='plan';
-  if(t.indexOf('核心策略')>=0||t.indexOf('备考总规划')>=0||t.indexOf('规划总纲')>=0||t.indexOf('全流程时间轴')>=0||t.indexOf('月度里程碑')>=0||t.indexOf('当前行动')>=0) k='plan';
+  if(t.indexOf('课程表')>=0) k='timetable';
+  else if(t.indexOf('核心策略')>=0||t.indexOf('备考总规划')>=0||t.indexOf('规划总纲')>=0||t.indexOf('全流程时间轴')>=0||t.indexOf('月度里程碑')>=0||t.indexOf('当前行动')>=0) k='plan';
   else if(t.indexOf('考试周')>=0||t.indexOf('寒假每日作息')>=0||t.indexOf('复习机制')>=0||t.indexOf('双考')>=0) k='schedule';
   else if(t.indexOf('初试科目')>=0||t.indexOf('招生全景')>=0||t.indexOf('复试分数线')>=0||t.indexOf('分数分布')>=0||t.indexOf('竞争分析')>=0||t.indexOf('数据核验清单')>=0||t.indexOf('替代学校')>=0) k='data';
   else if(t.indexOf('个人荣誉')>=0||t.indexOf('SWOT')>=0||t.indexOf('关键决策')>=0) k='profile';
@@ -2790,6 +2966,7 @@ function openModule(key){
    var nb=document.getElementById('numBar');if(nb){nb.__home=nb.__home||store;body.appendChild(nb);}
   }
   (moduleCards[key]||[]).forEach(function(el){body.appendChild(el)});
+  if(key==='timetable'&&typeof renderTimetable==='function')renderTimetable();
   if(key==='policy'&&typeof renderPolicyCard==='function')renderPolicyCard();
  }
  overlay.classList.add('open');
